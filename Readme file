@@ -1,0 +1,98 @@
+AI-Based Healthcare Prediction System
+
+## Overview
+The AI-Based Healthcare Prediction System is a Machine Learning-powered web application developed to predict diseases such as Diabetes, Heart Disease, and Liver Disease using patient medical data. The project uses multiple machine learning algorithms and compares their performance based on various evaluation metrics. The system is designed with a Flask-based web interface and interactive dashboard visualizations to provide accurate predictions and better analysis.
+
+## Features
+- Predicts multiple diseases using Machine Learning
+- Supports Diabetes, Heart Disease, and Liver Disease prediction
+- Uses multiple ML models for comparison
+- Interactive Flask web application
+- Dashboard with visualizations and performance graphs
+- ROC Curves, Confusion Matrix, and Bar Charts
+- User-friendly interface
+- Real-time prediction results
+
+## Technologies Used
+
+## Programming Language
+- Python
+
+## Machine Learning Libraries
+- Scikit-learn
+- XGBoost
+
+## Data Processing
+- Pandas
+- NumPy
+
+## Data Visualization
+- Matplotlib
+
+## Web Development
+- Flask
+- HTML
+- CSS
+
+## Machine Learning Models Used
+- Logistic Regression
+- Random Forest
+- XGBoost
+
+## Evaluation Metrics
+- Accuracy
+- Precision
+- Recall
+- ROC-AUC
+
+## Dashboard Visualizations
+- ROC Curves
+- Confusion Matrix
+- Accuracy Comparison Charts
+- Radar Plots
+
+## Project Structure
+ai-healthcare-prediction-system/
+│
+├── app.py
+├── train_models.py
+├── predict.py
+├── requirements.txt
+├── README.md
+│
+├── data/
+├── models/
+├── static/
+├── templates/
+
+## Installation & Setup
+### 1. Clone Repository
+git clone https://github.com/Akanksha418/ai-healthcare-prediction-system.git
+
+### 2. Navigate to Project Folder
+cd ai-healthcare-prediction-system
+
+### 3. Install Dependencies
+pip install -r requirements.txt
+
+### 4. Run Application
+python app.py
+
+### 5. Open in Browser
+http://localhost:5000
+
+## Future Enhancements
+- Cloud Deployment
+- Mobile Application
+- Real-time Healthcare Data Integration
+- More Disease Prediction Models
+- MLOps Integration
+- Advanced Dashboard Analytics
+
+## Conclusion
+This project demonstrates the practical implementation of Artificial Intelligence and Machine Learning in healthcare for early disease prediction and decision support. The system helps reduce manual effort, improves prediction efficiency, and provides an easy-to-use interface for healthcare analysis.
+
+#Author
+Akanksha Chougule  
+Master of Computer Applications (MCA)  
+AI/ML Specialization
