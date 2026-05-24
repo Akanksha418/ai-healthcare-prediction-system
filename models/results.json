@@ -1,0 +1,80 @@
+{
+  "Diabetes": {
+    "Logistic Regression": {
+      "accuracy": 0.865,
+      "precision": 0.8909,
+      "recall": 0.7,
+      "roc_auc": 0.9248,
+      "cv_auc_mean": 0.9433,
+      "cv_auc_std": 0.0042
+    },
+    "Random Forest": {
+      "accuracy": 0.87,
+      "precision": 0.8667,
+      "recall": 0.7429,
+      "roc_auc": 0.9284,
+      "cv_auc_mean": 0.9373,
+      "cv_auc_std": 0.0078
+    },
+    "XGBoost (GBM)": {
+      "accuracy": 0.85,
+      "precision": 0.8226,
+      "recall": 0.7286,
+      "roc_auc": 0.9155,
+      "cv_auc_mean": 0.9294,
+      "cv_auc_std": 0.0124
+    }
+  },
+  "Heart Disease": {
+    "Logistic Regression": {
+      "accuracy": 0.84,
+      "precision": 0.875,
+      "recall": 0.7609,
+      "roc_auc": 0.9416,
+      "cv_auc_mean": 0.943,
+      "cv_auc_std": 0.0054
+    },
+    "Random Forest": {
+      "accuracy": 0.835,
+      "precision": 0.8554,
+      "recall": 0.7717,
+      "roc_auc": 0.9309,
+      "cv_auc_mean": 0.9399,
+      "cv_auc_std": 0.0101
+    },
+    "XGBoost (GBM)": {
+      "accuracy": 0.84,
+      "precision": 0.8571,
+      "recall": 0.7826,
+      "roc_auc": 0.9286,
+      "cv_auc_mean": 0.9313,
+      "cv_auc_std": 0.0097
+    }
+  },
+  "Liver Disease": {
+    "Logistic Regression": {
+      "accuracy": 0.875,
+      "precision": 0.9398,
+      "recall": 0.8803,
+      "roc_auc": 0.9645,
+      "cv_auc_mean": 0.9712,
+      "cv_auc_std": 0.0037
+    },
+    "Random Forest": {
+      "accuracy": 0.86,
+      "precision": 0.913,
+      "recall": 0.8873,
+      "roc_auc": 0.9507,
+      "cv_auc_mean": 0.9652,
+      "cv_auc_std": 0.01
+    },
+    "XGBoost (GBM)": {
+      "accuracy": 0.855,
+      "precision": 0.9065,
+      "recall": 0.8873,
+      "roc_auc": 0.9491,
+      "cv_auc_mean": 0.9566,
+      "cv_auc_std": 0.0108
+    }
+  }
+}

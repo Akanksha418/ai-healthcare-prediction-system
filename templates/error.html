@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Error | MedAI{% endblock %}
+{% block content %}
+<div class="container" style="padding:80px 0; text-align:center;">
+  <div style="font-size:3rem; margin-bottom:16px;">⚠️</div>
+  <h2 style="font-family:var(--font-head); font-size:1.6rem; margin-bottom:12px;">Something went wrong</h2>
+  <p style="color:var(--muted); max-width:480px; margin:0 auto 28px;">{{ message }}</p>
+  <a href="/" class="btn btn-primary">← Back to Home</a>
+</div>
+{% endblock %}

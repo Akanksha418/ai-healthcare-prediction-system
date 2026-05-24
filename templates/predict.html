@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Predict — {{ disease }} | MedAI{% endblock %}
+
+{% block extra_head %}
+<style>
+  .predict-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 28px;
+    padding: 40px 0 80px;
+  }
+  .form-title {
+    font-family: var(--font-head); font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .form-sub { color: var(--muted); font-size: .87rem; margin-bottom: 28px; }
+
+  /* Disease color accent */
+  {% if disease == 'Diabetes' %}      :root { --dc: #FF6B6B; } {% endif %}
+  {% if disease == 'Heart Disease' %} :root { --dc: #4ECDC4; } {% endif %}
+  {% if disease == 'Liver Disease' %} :root { --dc: #FFE66D; } {% endif %}
+
+  .accent-bar {
+    height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--dc), transparent);
+    margin-bottom: 28px;
+  }
+
+  /* Two-column form grid */
+  .fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+  @media (max-width: 600px) { .fields-grid { grid-template-columns: 1fr; } }
+
+  .input-wrapper { position: relative; }
+  .input-unit {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    font-size: .75rem; color: var(--muted); pointer-events: none;
+  }
+  input[type="number"].has-unit { padding-right: 64px; }
+
+  /* Model selector */
+  .model-selector { display: flex; flex-direction: column; gap: 10px; }
+  .model-option { display: none; }
+  .model-label {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-radius: 8px;
+    border: 1px solid var(--border); cursor: pointer;
+    background: var(--surface); transition: border-color .2s, background .2s;
+  }
+  .model-option:checked + .model-label {
+    border-color: var(--accent);
+    background: rgba(0,229,255,.07);
+  }
+  .model-name { font-weight: 600; font-size: .88rem; }
+  .model-desc { font-size: .73rem; color: var(--muted); }
+  .model-check {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--border); flex-shrink: 0;
+    transition: border-color .2s;
+  }
+  .model-option:checked + .model-label .model-check {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  /* Side info card */
+  .info-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 20px;
+    position: sticky; top: 88px; height: fit-content;
+  }
+  .info-card h3 { font-family: var(--font-head); font-size: 1rem; margin-bottom: 16px; }
+  .info-row { display: flex; justify-content: space-between; align-items: center;
+              padding: 8px 0; border-bottom: 1px solid var(--border); font-size: .83rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-key { color: var(--muted); }
+  .info-val { font-weight: 600; color: var(--text); }
+
+  .submit-btn {
+    width: 100%; margin-top: 28px; padding: 14px;
+    font-size: 1rem; justify-content: center;
+    background: linear-gradient(135deg, var(--dc), color-mix(in srgb, var(--dc) 60%, black));
+    color: #000; font-weight: 700;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+
+  @media (max-width: 900px) {
+    .predict-layout { grid-template-columns: 1fr; }
+    .info-card { position: static; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="predict-layout">
+
+    <!-- ── Main form ──────────────────────────────────────────────── -->
+    <div>
+      <div class="accent-bar"></div>
+      <div class="form-title">{{ disease }} Risk Assessment</div>
+      <div class="form-sub">Enter patient vitals and clinical measurements below</div>
+
+      <form method="POST" action="/predict/{{ disease }}">
+
+        <!-- Model choice -->
+        <div class="card mb-4" style="margin-bottom:24px;">
+          <div style="font-weight:600; font-size:.88rem; color:var(--muted); margin-bottom:14px; text-transform:uppercase; letter-spacing:.8px;">Select Model</div>
+          <div class="model-selector">
+
+            <input type="radio" name="model_name" id="m_best" value="best" class="model-option" checked>
+            <label for="m_best" class="model-label">
+              <div>
+                <div class="model-name">⭐ Auto (Best)</div>
+                <div class="model-desc">Automatically selects the highest ROC-AUC model</div>
+              </div>
+              <div class="model-check"></div>
+            </label>
+
+            {% for mname in model_names %}
+            <input type="radio" name="model_name" id="m_{{ loop.index }}" value="{{ mname }}" class="model-option">
+            <label for="m_{{ loop.index }}" class="model-label">
+              <div>
+                <div class="model-name">{{ mname }}</div>
+                <div class="model-desc">
+                  {% if 'Logistic' in mname %}Linear model, fast & interpretable
+                  {% elif 'Forest' in mname %}Ensemble of decision trees, robust
+                  {% else %}Gradient boosting — highest accuracy
+                  {% endif %}
+                </div>
+              </div>
+              <div class="model-check"></div>
+            </label>
+            {% endfor %}
+
+          </div>
+        </div>
+
+        <!-- Patient fields -->
+        <div class="card">
+          <div style="font-weight:600; font-size:.88rem; color:var(--muted); margin-bottom:20px; text-transform:uppercase; letter-spacing:.8px;">Patient Data</div>
+          <div class="fields-grid">
+            {% for field in form_fields %}
+            <div class="form-group">
+              <label for="{{ field.name }}">{{ field.label }}</label>
+              {% if field.type == 'select' %}
+              <select name="{{ field.name }}" id="{{ field.name }}">
+                {% for val, txt in field.options %}
+                <option value="{{ val }}" {% if val == field.default|string %}selected{% endif %}>{{ txt }}</option>
+                {% endfor %}
+              </select>
+              {% else %}
+              <div class="input-wrapper">
+                <input
+                  type="number"
+                  name="{{ field.name }}" id="{{ field.name }}"
+                  min="{{ field.min }}" max="{{ field.max }}" step="{{ field.step }}"
+                  value="{{ field.default }}"
+                  class="{% if field.unit %}has-unit{% endif %}"
+                  required
+                />
+                {% if field.unit %}
+                <span class="input-unit">{{ field.unit }}</span>
+                {% endif %}
+              </div>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="btn submit-btn">
+            Analyse Risk →
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+    <div>
+      <div class="info-card">
+        <h3>📋 About This Model</h3>
+        <div class="info-row">
+          <span class="info-key">Disease</span>
+          <span class="info-val">{{ disease }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Features</span>
+          <span class="info-val">{{ form_fields | length }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Models Available</span>
+          <span class="info-val">3</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">Output</span>
+          <span class="info-val">Probability %</span>
+        </div>
+
+        <hr class="divider" />
+        <p class="text-sm text-muted">
+          <strong style="color:var(--warn)">⚠ Disclaimer:</strong>
+          This tool is for educational &amp; research purposes only.
+          Always consult a qualified medical professional for diagnosis.
+        </p>
+      </div>
+
+      <div class="info-card" style="margin-top:18px;">
+        <h3>🔗 Other Diseases</h3>
+        {% for d in ['Diabetes','Heart Disease','Liver Disease'] %}
+        {% if d != disease %}
+        <a href="/predict/{{ d }}" class="btn btn-secondary w-full" style="margin-bottom:10px; justify-content:center;">
+          {{ d }} →
+        </a>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
